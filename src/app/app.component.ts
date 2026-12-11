@@ -1,3 +1,5 @@
+import { DOCUMENT } from '@angular/common';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import {
   AfterViewInit,
   Component,
@@ -83,6 +85,7 @@ import { CoffeeBluetoothDevicesService } from '../services/coffeeBluetoothDevice
 import { IntentHandlerService } from '../services/intentHandler/intent-handler.service';
 import { IosPlatformService } from '../services/iosPlatform/ios-platform.service';
 import { ThemeService } from '../services/theme/theme.service';
+import { applyDocumentLocale } from '../services/localization/document-locale';
 import { UIAlert } from '../services/uiAlert';
 import { UIAnalytics } from '../services/uiAnalytics';
 import { UIBaristamodeBrewStorage } from '../services/uiBaristamodeBrewStorage';
@@ -150,6 +153,7 @@ export class AppComponent implements AfterViewInit {
   private readonly uiHelper = inject(UIHelper);
   private readonly uiAlert = inject(UIAlert);
   private _translate = inject(TranslateService);
+  private readonly document = inject(DOCUMENT);
   private readonly uiAnalytics = inject(UIAnalytics);
   private readonly menu = inject(MenuController);
   private readonly uiUpdate = inject(UIUpdate);
@@ -309,6 +313,10 @@ export class AppComponent implements AfterViewInit {
   public uiRoastingSectionVisible: boolean = false;
 
   constructor() {
+    this._translate.onLangChange.pipe(takeUntilDestroyed()).subscribe(({ lang }) => {
+      applyDocumentLocale(this.document, lang);
+    });
+
     // Dont remove androidPlatformService && iosPlatformservice, we need to initialize it via constructor
     try {
       // Touch DB Factory to make sure, it is properly initialized even on iOS 14.6
@@ -652,6 +660,8 @@ export class AppComponent implements AfterViewInit {
                 settingLanguage = 'el';
               } else if (systemLanguage === 'cs') {
                 settingLanguage = 'cs';
+              } else if (systemLanguage === 'fa') {
+                settingLanguage = 'fa';
               } else if (systemLanguage === 'ja') {
                 settingLanguage = 'ja';
               } else {
