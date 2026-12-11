@@ -99,7 +99,7 @@
   </h6>
   <p>{{ "LAST_USE" | translate }}:
     @if (getBrewsCount(prep)> 0) {
-      <span>{{ lastUsed(prep) | formatDate:[settings?.date_format] }}</span>
+      <span>{{ lastUsed(prep) | formatDate:[settings?.date_format, settings?.display_calendar] }}</span>
     }
     @if (getBrewsCount(prep) <= 0) {
       <span>-</span>

@@ -12,7 +12,7 @@
                 <ion-icon name="heart" style="top: 3px;position: relative;margin-right:5px;"></ion-icon>
                 }@if (brew?.flow_profile) {
                 <ion-icon name="analytics-outline" style="top: 3px;position: relative;margin-right:5px;"></ion-icon>
-                }<strong>{{brew.config.unix_timestamp | formatDate:[settings?.date_format]}}</strong><span class="ion-padding-start">{{brew.config.unix_timestamp | formatDate:["HH:mm"]}}</span>
+                }<strong>{{brew.config.unix_timestamp | formatDate:[settings?.date_format, settings?.display_calendar]}}</strong><span class="ion-padding-start">{{brew.config.unix_timestamp | formatDate:["HH:mm"]}}</span>
               </ion-col>
             </ion-row>
             <ion-row>
@@ -48,7 +48,7 @@
               <ion-label class="card-headline">{{"BEAN_DATA_ROASTING_DATE" | translate}}</ion-label><br/>
               @if (bean?.roastingDate) {
                 <ion-text>
-                {{bean?.roastingDate | formatDate:[settings?.date_format]}}</ion-text>
+                {{bean?.roastingDate | formatDate:[settings?.date_format, settings?.display_calendar]}}</ion-text>
               }
               @if (!bean?.roastingDate) {
                 <ion-text>
