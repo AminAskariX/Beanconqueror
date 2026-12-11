@@ -156,6 +156,14 @@
         </ion-select>
       </ion-item>
       <ion-item>
+        <ion-select [(ngModel)]="settings.display_calendar" (ngModelChange)="saveSettings()"
+          cancelText="{{'CANCEL' | translate}}" okText="{{'CHOOSE' | translate}}">
+          <div slot="label">{{ "PAGE_SETTINGS_DISPLAY_CALENDAR" | translate }}</div>
+          <ion-select-option value="gregorian">{{ "CALENDAR_GREGORIAN" | translate }}</ion-select-option>
+          <ion-select-option value="persian">{{ "CALENDAR_PERSIAN" | translate }}</ion-select-option>
+        </ion-select>
+      </ion-item>
+      <ion-item>
         <ion-select (ngModelChange)="saveSettings()" [(ngModel)]="settings.date_format"
           cancelText="{{'CANCEL'| translate }}" okText="{{'CHOOSE'| translate }}">
           <div slot="label">{{ "PAGE_SETTINGS_DATE_FORMAT" | translate }}</div>

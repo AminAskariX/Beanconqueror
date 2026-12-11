@@ -48,3 +48,40 @@ export function formatSolarHijriDate(
     return null;
   }
 }
+
+/** Only adapt audited UI date formats; time-only and unknown formats fall back. */
+export function formatSolarHijriDisplay(
+  date: Date,
+  pattern: string,
+  timeZone?: string,
+): string | null {
+  if (!Number.isFinite(date.getTime())) {
+    return null;
+  }
+  const fullPatterns = ['DD.MM.YYYY', 'DD/MM/YYYY', 'MM-DD-YYYY', 'MM/DD/YYYY', 'YYYY-MM-DD', 'YYYY/MM/DD'];
+  if (fullPatterns.includes(pattern)) {
+    return formatSolarHijriDate(date, { timeZone });
+  }
+  const options: Intl.DateTimeFormatOptions =
+    pattern === 'DD' ? { day: '2-digit' } :
+    pattern === 'MMMM' ? { month: 'long' } :
+    pattern === 'YYYY' ? { year: 'numeric' } : {};
+  if (!Object.keys(options).length) {
+    return null;
+  }
+  try {
+    const formatter = new Intl.DateTimeFormat('fa-IR', {
+      ...options,
+      calendar: 'persian',
+      numberingSystem: 'arabext',
+      ...(timeZone ? { timeZone } : {}),
+    });
+    if (formatter.resolvedOptions().calendar !== 'persian') {
+      return null;
+    }
+    const type = pattern === 'DD' ? 'day' : pattern === 'MMMM' ? 'month' : 'year';
+    return formatter.formatToParts(date).find(part => part.type === type)?.value ?? null;
+  } catch {
+    return null;
+  }
+}

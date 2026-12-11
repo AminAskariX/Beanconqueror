@@ -46,6 +46,7 @@ export interface ISettings {
   brew_view: BREW_VIEW_ENUM;
   startup_view: STARTUP_VIEW_ENUM;
   date_format: string;
+  display_calendar?: 'gregorian' | 'persian';
   statistics: IStatisticsSettings;
 
   language: string;
